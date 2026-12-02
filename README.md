@@ -2,8 +2,8 @@
 Your project's description...
 
 ## Environments
-- Preview: https://main--{repo}--{owner}.aem.page/
-- Live: https://main--{repo}--{owner}.aem.live/
+- Preview: https://main--ue-batch2-arya--arya-kumari01.aem.page/
+- Live: https://main--ue-batch2-arya--arya-kumari01.aem.live/
 
 ## Documentation
 

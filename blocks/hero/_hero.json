@@ -34,14 +34,14 @@
           "label": "Alt",
           "value": ""
         },
-         {
+        {
           "component": "text",
           "valueType": "string",
-          "name": "copy_eyebrow",
+          "name": "eyebrow",
           "label": "Eyebrow"
         },
         {
-          "component": "richtext",
+          "component": "text",
           "name": "text",
           "value": "",
           "label": "Text",
@@ -50,19 +50,19 @@
         {
           "component": "richtext",
           "valueType": "string",
-          "name": "copy_description",
+          "name": "description",
           "label": "Description"
         },
         {
           "component": "text",
           "valueType": "string",
-          "name": "actions_primaryCtaLabel",
+          "name": "primaryCtaLabel",
           "label": "Primary CTA Label"
         },
         {
           "component": "text",
           "valueType": "string",
-          "name": "actions_secondaryCtaLabel",
+          "name": "secondaryCtaLabel",
           "label": "Secondary CTA Label"
         }
       ]

@@ -24,61 +24,25 @@
           "component": "reference",
           "valueType": "string",
           "name": "image",
-          "label": "Background Image",
+          "label": "Image",
           "multi": false
         },
         {
           "component": "text",
           "valueType": "string",
           "name": "imageAlt",
-          "label": "Image Alt Text",
+          "label": "Alt",
           "value": ""
         },
         {
-          "component": "text",
-          "valueType": "string",
-          "name": "eyebrow",
-          "label": "Eyebrow"
-        },
-        {
-          "component": "text",
-          "valueType": "string",
-          "name": "title",
-          "label": "Heading"
-        },
-        {
           "component": "richtext",
-          "valueType": "string",
-          "name": "description",
-          "label": "Description"
-        },
-        {
-          "component": "text",
-          "valueType": "string",
-          "name": "primaryCtaLabel",
-          "label": "Primary CTA Label"
-        },
-        {
-          "component": "text",
-          "valueType": "string",
-          "name": "primaryCtaUrl",
-          "label": "Primary CTA URL"
-        },
-        {
-          "component": "text",
-          "valueType": "string",
-          "name": "secondaryCtaLabel",
-          "label": "Secondary CTA Label"
-        },
-        {
-          "component": "text",
-          "valueType": "string",
-          "name": "secondaryCtaUrl",
-          "label": "Secondary CTA URL"
+          "name": "text",
+          "value": "",
+          "label": "Text",
+          "valueType": "string"
         }
       ]
     }
   ],
   "filters": []
 }
- 

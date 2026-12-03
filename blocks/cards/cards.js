@@ -8,9 +8,14 @@ export default function decorate(block) {
     const li = document.createElement('li');
     moveInstrumentation(row, li);
     while (row.firstElementChild) li.append(row.firstElementChild);
+    const bodyClasses = ['eyebrow', 'title', 'description'];
+    let bodyIndex = 0;
     [...li.children].forEach((div) => {
       if (div.children.length === 1 && div.querySelector('picture')) div.className = 'cards-card-image';
-      else div.className = 'cards-card-body';
+      else {
+        div.className = `cards-card-body cards-card-${bodyClasses[bodyIndex] || 'extra'}`;
+        bodyIndex += 1;
+      }
     });
     ul.append(li);
   });

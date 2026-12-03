@@ -5,33 +5,157 @@
 
 .hero {
   position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-areas:
+    "eyebrow eyebrow eyebrow eyebrow eyebrow eyebrow eyebrow eyebrow eyebrow . . ."
+    "title title title title title title title title title . . ."
+    "description description description description description description description description description . . ."
+    "primary primary primary secondary secondary secondary . . . . . .";
+  align-content: center;
+  gap: 16px 12px;
+  min-height: clamp(32rem, calc(100svh - var(--nav-height)), 48rem);
+  overflow: hidden;
+  padding: clamp(3rem, 8vw, 7rem) clamp(1.25rem, 8vw, 7.5rem);
+  color: #fff;
+  background-color: #142a36;
 }
 
-.hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
+.hero::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(9 24 34 / 82%) 0%, rgb(9 24 34 / 56%) 48%, rgb(9 24 34 / 10%) 100%),
+    linear-gradient(0deg, rgb(9 24 34 / 20%), transparent 58%);
+  content: "";
+  pointer-events: none;
+}
+
+.hero > div:first-child {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  margin: 0;
 }
 
 .hero picture {
+  display: block;
   position: absolute;
-  z-index: -1;
   inset: 0;
-  object-fit: cover;
-  box-sizing: border-box;
-}
-
-.hero img {
-  object-fit: cover;
   width: 100%;
   height: 100%;
 }
 
-@media (width >= 900px) {
+.hero img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+}
+
+.hero > div:not(:first-child) {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+}
+
+.hero > div:not(:first-child) p {
+  margin: 0;
+}
+
+.hero > div:nth-child(2) {
+  grid-area: eyebrow;
+  color: #d7ecdc;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.hero > div:nth-child(3) {
+  grid-area: title;
+  max-width: 14ch;
+  font-family: var(--heading-font-family);
+  font-size: clamp(2.5rem, 5.5vw, 5rem);
+  font-weight: 700;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.hero > div:nth-child(4) {
+  grid-area: description;
+  max-width: 42rem;
+  color: rgb(255 255 255 / 90%);
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  line-height: 1.65;
+}
+
+.hero > div:nth-child(5),
+.hero > div:nth-child(6) {
+  box-sizing: border-box;
+  display: inline-flex;
+  width: max-content;
+  max-width: 100%;
+  justify-self: start;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  margin-top: 12px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.8rem 1.4rem;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.hero > div:nth-child(5) {
+  grid-area: primary;
+  color: #142a36;
+  background-color: #fff;
+}
+
+.hero > div:nth-child(6) {
+  grid-area: secondary;
+  border-color: rgb(255 255 255 / 75%);
+  color: #fff;
+  background-color: rgb(255 255 255 / 10%);
+  backdrop-filter: blur(6px);
+}
+
+@media (width <= 600px) {
   .hero {
-    padding: 40px 32px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "eyebrow"
+      "title"
+      "description"
+      "primary"
+      "secondary";
+    min-height: min(720px, calc(100svh - var(--nav-height)));
+    align-content: end;
+    gap: 14px;
+    padding: 4rem 1.25rem 3rem;
+  }
+
+  .hero::before {
+    background:
+      linear-gradient(0deg, rgb(9 24 34 / 88%) 0%, rgb(9 24 34 / 52%) 58%, rgb(9 24 34 / 12%) 100%);
+  }
+
+  .hero > div:nth-child(3) {
+    font-size: clamp(2.5rem, 12vw, 3.75rem);
+  }
+
+  .hero > div:nth-child(5),
+  .hero > div:nth-child(6) {
+    width: 100%;
+    justify-self: stretch;
+    margin-top: 4px;
   }
 }

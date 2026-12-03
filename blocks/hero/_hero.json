@@ -34,24 +34,18 @@
           "label": "Alt",
           "value": ""
         },
-        {
-          "component": "richtext",
-          "name": "text",
-          "value": "",
-          "label": "Text",
-          "valueType": "string"
-        },
-        {
+         {
           "component": "text",
           "valueType": "string",
           "name": "copy_eyebrow",
           "label": "Eyebrow"
         },
         {
-          "component": "text",
-          "valueType": "string",
-          "name": "copy_title",
-          "label": "H1"
+          "component": "richtext",
+          "name": "text",
+          "value": "",
+          "label": "Text",
+          "valueType": "string"
         },
         {
           "component": "richtext",

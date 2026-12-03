@@ -212,6 +212,36 @@
         "value": "",
         "label": "Text",
         "valueType": "string"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "copy_eyebrow",
+        "label": "Eyebrow"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "copy_title",
+        "label": "H1"
+      },
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "copy_description",
+        "label": "Description"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "actions_primaryCtaLabel",
+        "label": "Primary CTA Label"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "actions_secondaryCtaLabel",
+        "label": "Secondary CTA Label"
       }
     ]
   }

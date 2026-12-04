@@ -70,6 +70,11 @@
   }
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-height);
+}
+
 body {
   display: none;
   margin: 0;
@@ -322,4 +327,111 @@ main .section.highlight {
   background-color: var(--light-color);
   margin: 0;
   padding: 40px 0;
+}
+
+/* destinations: travel tips and insights sections */
+main .section:has(#travel-tips--logistics) {
+  margin: 0;
+  padding: 56px 0;
+  background-color: #eef6f0;
+}
+
+main .section:has(#travel-tips--logistics) .default-content-wrapper {
+  column-count: 2;
+  column-gap: 48px;
+}
+
+main .section:has(#travel-tips--logistics) h3 {
+  column-span: all;
+  margin: 0 0 24px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid #1f4a57;
+  color: #142a36;
+  font-size: var(--heading-font-size-l);
+}
+
+main .section:has(#travel-tips--logistics) p {
+  margin: 0 0 20px;
+  padding-left: 16px;
+  border-left: 3px solid #b9d9c1;
+  color: #2f4650;
+  font-size: var(--body-font-size-xs);
+  line-height: 1.7;
+  break-inside: avoid;
+}
+
+/* destinations: planning section (text and titles only) */
+main .section:has(#every-journey-through-kashmir-starts-with-good-planning) .default-content-wrapper h3 {
+  margin: 0 0 20px;
+  color: #142a36;
+  font-size: var(--heading-font-size-l);
+}
+
+main .section:has(#every-journey-through-kashmir-starts-with-good-planning) .default-content-wrapper h3:not(:first-child) {
+  margin-top: 40px;
+}
+
+main .section:has(#every-journey-through-kashmir-starts-with-good-planning) .default-content-wrapper p {
+  max-width: 900px;
+  margin: 0 0 20px;
+  color: #2f4650;
+  font-size: var(--body-font-size-xs);
+  line-height: 1.7;
+}
+
+main .section:has(#kashmir-travel-insights) {
+  margin: 0;
+  padding: 64px 0;
+  background: linear-gradient(135deg, #142a36, #1f4a57);
+  color: #d7ecdc;
+}
+
+main .section:has(#kashmir-travel-insights) h3 {
+  margin: 0 0 20px;
+  color: #fff;
+  font-size: var(--heading-font-size-l);
+}
+
+main .section:has(#kashmir-travel-insights) p {
+  max-width: 900px;
+  color: rgb(255 255 255 / 88%);
+  font-size: var(--body-font-size-xs);
+  line-height: 1.7;
+}
+
+main .section:has(#kashmir-travel-insights) p.button-wrapper {
+  display: inline-block;
+  margin: 16px 16px 0 0;
+}
+
+main .section:has(#kashmir-travel-insights) a.button.primary {
+  border-color: #fff;
+  background-color: #fff;
+  color: #142a36;
+}
+
+main .section:has(#kashmir-travel-insights) a.button.primary:hover,
+main .section:has(#kashmir-travel-insights) a.button.primary:focus-visible {
+  border-color: #d7ecdc;
+  background-color: #d7ecdc;
+  color: #142a36;
+}
+
+main .section:has(#kashmir-travel-insights) a.button.secondary {
+  border-color: rgb(255 255 255 / 75%);
+  background-color: rgb(255 255 255 / 10%);
+  color: #fff;
+}
+
+main .section:has(#kashmir-travel-insights) a.button.secondary:hover,
+main .section:has(#kashmir-travel-insights) a.button.secondary:focus-visible {
+  border-color: #fff;
+  background-color: rgb(255 255 255 / 20%);
+  color: #fff;
+}
+
+@media (width < 900px) {
+  main .section:has(#travel-tips--logistics) .default-content-wrapper {
+    column-count: 1;
+  }
 }

@@ -8,16 +8,116 @@
 }
 
 .cards > ul > li {
-  border: 1px solid #dadada;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
   background-color: var(--background-color);
+  box-shadow: 0 2px 12px rgb(0 0 0 / 8%);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cards > ul > li:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgb(20 42 54 / 20%);
 }
 
 .cards .cards-card-body {
-  margin: 16px;
+  margin: 0;
+  padding: 0 20px;
+}
+
+.cards .cards-card-eyebrow {
+  align-self: flex-start;
+  margin: 20px 20px 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgb(215 236 220 / 25%);
+  background: linear-gradient(135deg, #142a36, #1f4a57);
+  color: #d7ecdc;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  box-shadow: 0 4px 10px rgb(20 42 54 / 25%);
+}
+
+.cards .cards-card-title {
+  margin-top: 12px;
+  color: #142a36;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.cards .cards-card-description {
+  margin: 8px 0 24px;
+  color: #6b6b6b;
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 .cards .cards-card-image {
   line-height: 0;
+}
+
+.cards .cards-card-image:empty,
+.cards .cards-card-body:empty,
+.cards .cards-card-image picture:empty {
+  display: none;
+}
+
+/* cards without an image */
+.cards > ul > li:not(:has(.cards-card-image)) {
+  min-height: auto;
+  padding: 24px;
+}
+
+.cards > ul > li:not(:has(.cards-card-image)) .cards-card-body {
+  padding: 0;
+}
+
+.cards > ul > li:not(:has(.cards-card-image)) .cards-card-eyebrow {
+  margin: 0;
+}
+
+/* cards without an image: cell 1 is empty, so cells 2-4 = eyebrow, title, description */
+.cards > ul > li:not(:has(.cards-card-image)) {
+  gap: 0;
+}
+
+.cards > ul > li:not(:has(.cards-card-image)) > div:nth-child(2) {
+  align-self: flex-start;
+  margin: 0 0 16px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgb(215 236 220 / 25%);
+  background: linear-gradient(135deg, #142a36, #1f4a57);
+  color: #d7ecdc;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  box-shadow: 0 4px 10px rgb(20 42 54 / 25%);
+}
+
+.cards > ul > li:not(:has(.cards-card-image)) > div:nth-child(3) {
+  margin: 0 0 12px;
+  color: #142a36;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.cards > ul > li:not(:has(.cards-card-image)) > div:nth-child(4) {
+  margin: 0;
+  color: #6b6b6b;
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 .cards > ul > li img {

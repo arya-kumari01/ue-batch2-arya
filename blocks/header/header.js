@@ -124,6 +124,43 @@ export default async function decorate(block) {
   nav.id = 'nav';
   while (fragment.firstElementChild) nav.append(fragment.firstElementChild);
 
+  // nav authored as one Columns block: [brand: image + title] [links text, search icon, CTA]
+  const columns = nav.querySelector('.columns');
+  if (columns) {
+    const [brandCol, contentCol] = columns.firstElementChild.children;
+    const [linksPara, ...toolParas] = contentCol ? [...contentCol.children] : [];
+
+    const brand = document.createElement('div');
+    if (brandCol) brand.append(...brandCol.children);
+
+    const sections = document.createElement('div');
+    const wrapper = document.createElement('div');
+    wrapper.className = 'default-content-wrapper';
+    const ul = document.createElement('ul');
+    // nav links scroll to a section on the same page
+    const sectionIds = {
+      destinations: 'popular-destinations',
+      stories: 'kashmir-travel-insights',
+      planning: 'planning-by-season',
+    };
+    (linksPara?.textContent.trim().split(/\s+/) || []).filter(Boolean).forEach((label) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      const key = label.toLowerCase();
+      a.href = `#${sectionIds[key] || key}`;
+      a.textContent = label;
+      li.append(a);
+      ul.append(li);
+    });
+    wrapper.append(ul);
+    sections.append(wrapper);
+
+    const tools = document.createElement('div');
+    tools.append(...toolParas);
+
+    nav.replaceChildren(brand, sections, tools);
+  }
+
   const classes = ['brand', 'sections', 'tools'];
   classes.forEach((c, i) => {
     const section = nav.children[i];
@@ -146,6 +183,8 @@ export default async function decorate(block) {
           const expanded = navSection.getAttribute('aria-expanded') === 'true';
           toggleAllNavSections(navSections);
           navSection.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+        } else if (navSection.querySelector('a[href^="#"]')) {
+          toggleMenu(nav, navSections, false);
         }
       });
     });

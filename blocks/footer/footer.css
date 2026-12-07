@@ -43,6 +43,15 @@ footer .footer-links li {
   margin: 0 0 10px;
 }
 
+footer .footer-links p {
+  margin: 0 0 10px;
+  line-height: 1.8;
+}
+
+footer .footer-links br + br {
+  display: none;
+}
+
 footer .footer a:any-link {
   color: inherit;
 }

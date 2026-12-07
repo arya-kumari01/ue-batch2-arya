@@ -124,7 +124,7 @@ export default async function decorate(block) {
   nav.id = 'nav';
   while (fragment.firstElementChild) nav.append(fragment.firstElementChild);
 
-  // nav authored as one Columns block: [brand: image + title] [links text, search icon, CTA]
+  // nav authored as one Columns block: [brand] [navigation links, search icon, CTA]
   const columns = nav.querySelector('.columns');
   if (columns) {
     const [brandCol, contentCol] = columns.firstElementChild.children;
@@ -136,23 +136,20 @@ export default async function decorate(block) {
     const sections = document.createElement('div');
     const wrapper = document.createElement('div');
     wrapper.className = 'default-content-wrapper';
-    const ul = document.createElement('ul');
-    // nav links scroll to a section on the same page
-    const sectionIds = {
-      destinations: 'popular-destinations',
-      stories: 'kashmir-travel-insights',
-      planning: 'planning-by-season',
-    };
-    (linksPara?.textContent.trim().split(/\s+/) || []).filter(Boolean).forEach((label) => {
-      const li = document.createElement('li');
-      const a = document.createElement('a');
-      const key = label.toLowerCase();
-      a.href = `#${sectionIds[key] || key}`;
-      a.textContent = label;
-      li.append(a);
-      ul.append(li);
-    });
-    wrapper.append(ul);
+    if (linksPara?.matches('ul')) {
+      wrapper.append(linksPara);
+    } else if (linksPara?.querySelector('a')) {
+      const ul = document.createElement('ul');
+      linksPara.querySelectorAll('a').forEach((link) => {
+        const li = document.createElement('li');
+        link.classList.remove('button', 'primary', 'secondary', 'accent');
+        li.append(link);
+        ul.append(li);
+      });
+      wrapper.append(ul);
+    } else if (linksPara) {
+      wrapper.append(linksPara);
+    }
     sections.append(wrapper);
 
     const tools = document.createElement('div');
@@ -178,12 +175,12 @@ export default async function decorate(block) {
   if (navSections) {
     navSections.querySelectorAll(':scope .default-content-wrapper > ul > li').forEach((navSection) => {
       if (navSection.querySelector('ul')) navSection.classList.add('nav-drop');
-      navSection.addEventListener('click', () => {
+      navSection.addEventListener('click', (event) => {
         if (isDesktop.matches) {
           const expanded = navSection.getAttribute('aria-expanded') === 'true';
           toggleAllNavSections(navSections);
           navSection.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-        } else if (navSection.querySelector('a[href^="#"]')) {
+        } else if (event.target.closest('a[href]')) {
           toggleMenu(nav, navSections, false);
         }
       });

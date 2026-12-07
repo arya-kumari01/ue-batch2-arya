@@ -58,7 +58,7 @@
         {
           "component": "textarea",
           "valueType": "string",
-          "name": "description",
+          "name": "text_description",
           "label": "Description"
         },
         {
@@ -70,7 +70,7 @@
         {
           "component": "text",
           "valueType": "string",
-          "name": "linkLabel",
+          "name": "linkText",
           "label": "Link Label"
         }
       ]

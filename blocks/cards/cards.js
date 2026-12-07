@@ -8,6 +8,14 @@ export default function decorate(block) {
     const li = document.createElement('li');
     moveInstrumentation(row, li);
     while (row.firstElementChild) li.append(row.firstElementChild);
+    // Expand the grouped title/description cell to retain the existing card layout.
+    if (li.children.length === 4
+      && (li.lastElementChild.querySelector('a') || !li.lastElementChild.textContent.trim())) {
+      const copy = li.children[2];
+      const description = document.createElement('div');
+      if (copy.children.length > 1) description.append(copy.lastElementChild);
+      copy.after(description);
+    }
     const linkCell = li.children[4];
     const labelCell = li.children[5];
     const featureLink = linkCell?.querySelector('a');

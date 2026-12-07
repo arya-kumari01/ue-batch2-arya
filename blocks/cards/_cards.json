@@ -65,7 +65,13 @@
           "component": "aem-content",
           "valueType": "string",
           "name": "link",
-          "label": "Feature Link"
+          "label": "Link"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "linkLabel",
+          "label": "Link Label"
         }
       ]
     }

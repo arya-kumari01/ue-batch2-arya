@@ -8,10 +8,24 @@ export default function decorate(block) {
     const li = document.createElement('li');
     moveInstrumentation(row, li);
     while (row.firstElementChild) li.append(row.firstElementChild);
+    const linkCell = li.children[4];
+    const labelCell = li.children[5];
+    const featureLink = linkCell?.querySelector('a');
+    const label = labelCell?.textContent.trim();
+    if (featureLink && label) featureLink.textContent = label;
+    if (labelCell) {
+      if (featureLink) moveInstrumentation(labelCell, featureLink);
+      labelCell.remove();
+    }
     const bodyClasses = ['eyebrow', 'title', 'description'];
     let bodyIndex = 0;
-    [...li.children].forEach((div) => {
-      if (div.children.length === 1 && div.querySelector('picture')) div.className = 'cards-card-image';
+    [...li.children].forEach((div, index) => {
+      if (index === 4) {
+        div.className = 'cards-card-body cards-card-link';
+        div.querySelectorAll('a.button').forEach((link) => {
+          link.classList.remove('button', 'primary', 'secondary', 'accent');
+        });
+      } else if (div.children.length === 1 && div.querySelector('picture')) div.className = 'cards-card-image';
       else {
         div.className = `cards-card-body cards-card-${bodyClasses[bodyIndex] || 'extra'}`;
         bodyIndex += 1;

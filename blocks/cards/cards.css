@@ -63,6 +63,28 @@
   line-height: 0;
 }
 
+.cards .cards-card-link {
+  margin: 0 0 24px;
+}
+
+.cards .cards-card-link a:any-link {
+  display: inline-block;
+  color: #06c;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.cards .cards-card-link a::after {
+  content: " \2192";
+}
+
+.cards .cards-card-link a:hover,
+.cards .cards-card-link a:focus-visible {
+  color: var(--link-hover-color);
+  text-decoration: underline;
+}
+
 .cards .cards-card-image:empty,
 .cards .cards-card-body:empty,
 .cards .cards-card-image picture:empty {

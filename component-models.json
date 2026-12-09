@@ -260,6 +260,26 @@
         "valueType": "string",
         "name": "secondaryCtaLabel",
         "label": "Secondary CTA Label"
+      },
+      {
+        "component": "multiselect",
+        "name": "classes",
+        "label": "Style",
+        "valueType": "string",
+        "options": [
+          {
+            "name": "Centered",
+            "value": "centered"
+          },
+          {
+            "name": "Compact",
+            "value": "compact"
+          },
+          {
+            "name": "Tall",
+            "value": "tall"
+          }
+        ]
       }
     ]
   }

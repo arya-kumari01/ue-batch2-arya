@@ -167,3 +167,65 @@
     margin-top: 4px;
   }
 }
+
+/* variation: centered */
+.hero.centered {
+  grid-template-areas:
+    ". eyebrow eyebrow eyebrow eyebrow eyebrow eyebrow eyebrow eyebrow eyebrow eyebrow ."
+    ". title title title title title title title title title title ."
+    ". description description description description description description description description description description ."
+    ". . . primary primary secondary secondary . . . . .";
+  text-align: center;
+}
+
+.hero.centered > div {
+  justify-self: center;
+}
+
+.hero.centered .hero-title,
+.hero.centered .hero-description {
+  margin-inline: auto;
+}
+
+.hero.centered::before {
+  background: linear-gradient(0deg, rgb(9 24 34 / 78%), rgb(9 24 34 / 45%));
+}
+
+/* variation: compact */
+.hero.compact {
+  min-height: clamp(14rem, 30svh, 20rem);
+  padding-block: 2rem;
+}
+
+.hero.compact .hero-title {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+}
+
+.hero.compact .hero-description {
+  font-size: 1rem;
+}
+
+/* variation: tall */
+.hero.tall {
+  min-height: calc(100svh - var(--nav-height));
+}
+
+@media (width <= 600px) {
+  .hero.centered {
+    grid-template-areas:
+      "eyebrow"
+      "title"
+      "description"
+      "primary"
+      "secondary";
+    align-content: center;
+  }
+
+  .hero.compact {
+    min-height: 0;
+  }
+
+  .hero.tall {
+    min-height: calc(100svh - var(--nav-height));
+  }
+}

@@ -243,26 +243,6 @@
   font-size: 0.95rem;
 }
 
-/* variation: tall */
-.hero.tall {
-  min-height: calc(100svh - var(--nav-height));
-  align-content: end;
-  padding-bottom: clamp(3rem, 8vw, 6rem);
-}
-
-.hero.tall::before {
-  background: linear-gradient(0deg, rgb(9 24 34 / 90%) 0%, rgb(9 24 34 / 50%) 45%, rgb(9 24 34 / 5%) 100%);
-}
-
-.hero.tall .hero-title {
-  max-width: 12ch;
-  font-size: clamp(3rem, 6vw, 5.5rem);
-}
-
-.hero.tall .hero-description {
-  font-size: clamp(1.05rem, 2vw, 1.375rem);
-}
-
 @media (width <= 600px) {
   .hero.centered {
     grid-template-columns: minmax(0, 1fr);
@@ -280,9 +260,5 @@
 
   .hero.compact .hero-title {
     font-size: clamp(1.75rem, 8vw, 2.25rem);
-  }
-
-  .hero.tall .hero-title {
-    font-size: clamp(2.75rem, 13vw, 3.5rem);
   }
 }

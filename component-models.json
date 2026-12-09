@@ -279,10 +279,6 @@
           {
             "name": "Compact",
             "value": "compact"
-          },
-          {
-            "name": "Tall",
-            "value": "tall"
           }
         ]
       }

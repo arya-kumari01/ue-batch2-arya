@@ -136,6 +136,21 @@
   backdrop-filter: blur(6px);
 }
 
+@media (width <= 900px) {
+  .hero {
+    grid-template-areas:
+      "eyebrow eyebrow eyebrow eyebrow eyebrow eyebrow eyebrow eyebrow eyebrow . . ."
+      "title title title title title title title title title . . ."
+      "description description description description description description description description description . . ."
+      "primary primary primary primary primary secondary secondary secondary secondary secondary . .";
+  }
+
+  .hero .hero-cta-primary,
+  .hero .hero-cta-secondary {
+    white-space: nowrap;
+  }
+}
+
 @media (width <= 600px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
@@ -170,62 +185,104 @@
 
 /* variation: centered */
 .hero.centered {
+  grid-template-columns: 1fr auto auto 1fr;
   grid-template-areas:
-    ". eyebrow eyebrow eyebrow eyebrow eyebrow eyebrow eyebrow eyebrow eyebrow eyebrow ."
-    ". title title title title title title title title title title ."
-    ". description description description description description description description description description description ."
-    ". . . primary primary secondary secondary . . . . .";
+    "eyebrow eyebrow eyebrow eyebrow"
+    "title title title title"
+    "description description description description"
+    ". primary secondary .";
+  justify-items: center;
+  gap: 16px;
   text-align: center;
 }
 
-.hero.centered > div {
-  justify-self: center;
+.hero.centered .hero-cta-primary,
+.hero.centered .hero-cta-secondary {
+  margin-top: 8px;
 }
 
-.hero.centered .hero-title,
-.hero.centered .hero-description {
-  margin-inline: auto;
+.hero.centered .hero-title {
+  max-width: 18ch;
 }
 
 .hero.centered::before {
-  background: linear-gradient(0deg, rgb(9 24 34 / 78%), rgb(9 24 34 / 45%));
+  background: linear-gradient(0deg, rgb(9 24 34 / 80%), rgb(9 24 34 / 45%));
 }
 
 /* variation: compact */
 .hero.compact {
-  min-height: clamp(14rem, 30svh, 20rem);
+  min-height: 0;
+  gap: 8px 12px;
   padding-block: 2rem;
 }
 
+.hero.compact::before {
+  background: linear-gradient(90deg, rgb(9 24 34 / 85%) 0%, rgb(9 24 34 / 55%) 60%, rgb(9 24 34 / 25%) 100%);
+}
+
+.hero.compact .hero-eyebrow {
+  font-size: 0.8rem;
+}
+
 .hero.compact .hero-title {
-  font-size: clamp(2rem, 3.5vw, 3rem);
+  max-width: 28ch;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
 }
 
 .hero.compact .hero-description {
+  max-width: 36rem;
   font-size: 1rem;
+  line-height: 1.5;
+}
+
+.hero.compact .hero-cta-primary,
+.hero.compact .hero-cta-secondary {
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.95rem;
 }
 
 /* variation: tall */
 .hero.tall {
   min-height: calc(100svh - var(--nav-height));
+  align-content: end;
+  padding-bottom: clamp(3rem, 8vw, 6rem);
+}
+
+.hero.tall::before {
+  background: linear-gradient(0deg, rgb(9 24 34 / 90%) 0%, rgb(9 24 34 / 50%) 45%, rgb(9 24 34 / 5%) 100%);
+}
+
+.hero.tall .hero-title {
+  max-width: 12ch;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+}
+
+.hero.tall .hero-description {
+  font-size: clamp(1.05rem, 2vw, 1.375rem);
 }
 
 @media (width <= 600px) {
   .hero.centered {
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "eyebrow"
       "title"
       "description"
       "primary"
       "secondary";
-    align-content: center;
   }
 
   .hero.compact {
-    min-height: 0;
+    padding: 2rem 1.25rem 1.5rem;
   }
 
-  .hero.tall {
-    min-height: calc(100svh - var(--nav-height));
+  .hero.compact .hero-title {
+    font-size: clamp(1.75rem, 8vw, 2.25rem);
+  }
+
+  .hero.tall .hero-title {
+    font-size: clamp(2.75rem, 13vw, 3.5rem);
   }
 }
